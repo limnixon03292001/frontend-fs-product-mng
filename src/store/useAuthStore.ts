@@ -2,8 +2,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 export interface AuthStateType {
-  accessToken: string | null; // in-memory only
-  user: { id: number; email: string } | null; // safe to persist
+  accessToken: string | null;
+  user: { id: number; email: string } | null;
   setAccessToken: (token: string) => void;
   setUser: (user: { id: number; email: string }) => void;
   logout: () => void;
@@ -24,7 +24,7 @@ export const useAuthStore = create<AuthStateType>()(
         accessToken: state.accessToken,
         user: state.user,
       }),
-      storage: createJSONStorage(() => localStorage), // persist in localStorage
+      storage: createJSONStorage(() => localStorage),
     },
   ),
 );
